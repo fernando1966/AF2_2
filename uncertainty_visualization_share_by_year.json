@@ -1,0 +1,158 @@
+[
+  {
+    "year": 2000,
+    "uncertainty_count": 2277,
+    "visualization_total": 31636,
+    "percentage": 7.1975
+  },
+  {
+    "year": 2001,
+    "uncertainty_count": 2331,
+    "visualization_total": 33931,
+    "percentage": 6.8698
+  },
+  {
+    "year": 2002,
+    "uncertainty_count": 2792,
+    "visualization_total": 37561,
+    "percentage": 7.4332
+  },
+  {
+    "year": 2003,
+    "uncertainty_count": 3363,
+    "visualization_total": 43869,
+    "percentage": 7.666
+  },
+  {
+    "year": 2004,
+    "uncertainty_count": 4098,
+    "visualization_total": 50487,
+    "percentage": 8.1169
+  },
+  {
+    "year": 2005,
+    "uncertainty_count": 4766,
+    "visualization_total": 57457,
+    "percentage": 8.2949
+  },
+  {
+    "year": 2006,
+    "uncertainty_count": 6372,
+    "visualization_total": 65967,
+    "percentage": 9.6594
+  },
+  {
+    "year": 2007,
+    "uncertainty_count": 7185,
+    "visualization_total": 74065,
+    "percentage": 9.7009
+  },
+  {
+    "year": 2008,
+    "uncertainty_count": 8260,
+    "visualization_total": 82969,
+    "percentage": 9.9555
+  },
+  {
+    "year": 2009,
+    "uncertainty_count": 10162,
+    "visualization_total": 96157,
+    "percentage": 10.5681
+  },
+  {
+    "year": 2010,
+    "uncertainty_count": 11976,
+    "visualization_total": 110090,
+    "percentage": 10.8784
+  },
+  {
+    "year": 2011,
+    "uncertainty_count": 14169,
+    "visualization_total": 126815,
+    "percentage": 11.173
+  },
+  {
+    "year": 2012,
+    "uncertainty_count": 17010,
+    "visualization_total": 147692,
+    "percentage": 11.5172
+  },
+  {
+    "year": 2013,
+    "uncertainty_count": 19183,
+    "visualization_total": 165036,
+    "percentage": 11.6235
+  },
+  {
+    "year": 2014,
+    "uncertainty_count": 22610,
+    "visualization_total": 183944,
+    "percentage": 12.2918
+  },
+  {
+    "year": 2015,
+    "uncertainty_count": 25262,
+    "visualization_total": 202361,
+    "percentage": 12.4836
+  },
+  {
+    "year": 2016,
+    "uncertainty_count": 29044,
+    "visualization_total": 226438,
+    "percentage": 12.8265
+  },
+  {
+    "year": 2017,
+    "uncertainty_count": 33178,
+    "visualization_total": 257685,
+    "percentage": 12.8754
+  },
+  {
+    "year": 2018,
+    "uncertainty_count": 39753,
+    "visualization_total": 291015,
+    "percentage": 13.6601
+  },
+  {
+    "year": 2019,
+    "uncertainty_count": 48239,
+    "visualization_total": 344122,
+    "percentage": 14.018
+  },
+  {
+    "year": 2020,
+    "uncertainty_count": 64081,
+    "visualization_total": 434521,
+    "percentage": 14.7475
+  },
+  {
+    "year": 2021,
+    "uncertainty_count": 77617,
+    "visualization_total": 525743,
+    "percentage": 14.7633
+  },
+  {
+    "year": 2022,
+    "uncertainty_count": 90494,
+    "visualization_total": 601478,
+    "percentage": 15.0453
+  },
+  {
+    "year": 2023,
+    "uncertainty_count": 108399,
+    "visualization_total": 695440,
+    "percentage": 15.5871
+  },
+  {
+    "year": 2024,
+    "uncertainty_count": 143877,
+    "visualization_total": 852186,
+    "percentage": 16.8833
+  },
+  {
+    "year": 2025,
+    "uncertainty_count": 209293,
+    "visualization_total": 1082955,
+    "percentage": 19.3261
+  }
+]
