@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>Share de artigos sobre Incerteza dentro da Área da Visualização no OpenAlex</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 40px;
+      background: #fafafa;
+      color: #222;
+    }
+
+    h1 {
+      margin-bottom: 0.2rem;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      color: #555;
+      margin-bottom: 2rem;
+      max-width: 760px;
+      line-height: 1.5;
+    }
+
+    svg {
+      background: white;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .axis text {
+      font-size: 12px;
+    }
+
+    .axis-label {
+      font-size: 13px;
+      fill: #333;
+    }
+
+    .line {
+      fill: none;
+      stroke: #3366cc;
+      stroke-width: 3;
+    }
+
+    .dot {
+      fill: #3366cc;
+      stroke: white;
+      stroke-width: 1.5;
+    }
+
+    .dot:hover {
+      fill: #ff7f0e;
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(20, 20, 20, 0.92);
+      color: white;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .note {
+      margin-top: 1rem;
+      max-width: 760px;
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Análise de share da literatura sobre incerteza na Área de Visualização</h1>
+
+  <p class="subtitle">
+    Share anual de publicações no OpenAlex encontradas com a pesquisa
+    <strong>“uncertainty visualization”</strong>, entre 2000 e 2025.
+  </p>
+
+  <div id="chart"></div>
+  <div class="tooltip" id="tooltip"></div>
+
+  <p class="note">
+    Fonte: OpenAlex Works API. As contagens dependem da cobertura do OpenAlex e das expressões de pesquisa usadas.
+  </p>
+
+  <script>
+    const margin = {
+      top: 40,
+      right: 30,
+      bottom: 60,
+      left: 70
+    };
+
+    const width = 900;
+    const height = 500;
+
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+
+    const svg = d3.select("#chart")
+      .append("svg")
+      .attr("width", width)
+      .attr("height", height);
+
+    const g = svg.append("g")
+      .attr("transform", `translate(${margin.left},${margin.top})`);
+
+    const tooltip = d3.select("#tooltip");
+
+    d3.json("uncertainty_visualization_share_by_year.json").then(data => {
+      data.forEach(d => {
+        d.year = +d.year;
+        d.count = +d.count;
+      });
+
+      data.sort((a, b) => d3.ascending(a.year, b.year));
+
+      const x = d3.scaleLinear()
+        .domain(d3.extent(data, d => d.year))
+        .range([0, innerWidth]);
+
+      const y = d3.scaleLinear()
+        .domain([0, d3.max(data, d => d.count)])
+        .nice()
+        .range([innerHeight, 0]);
+
+      const xAxis = d3.axisBottom(x)
+        .tickFormat(d3.format("d"))
+        .ticks(10);
+
+      const yAxis = d3.axisLeft(y)
+        .ticks(8);
+
+      g.append("g")
+        .attr("class", "axis")
+        .attr("transform", `translate(0,${innerHeight})`)
+        .call(xAxis);
+
+      g.append("g")
+        .attr("class", "axis")
+        .call(yAxis);
+
+      g.append("text")
+        .attr("class", "axis-label")
+        .attr("x", innerWidth / 2)
+        .attr("y", innerHeight + 45)
+        .attr("text-anchor", "middle")
+        .text("Ano de publicação");
+
+      g.append("text")
+        .attr("class", "axis-label")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -innerHeight / 2)
+        .attr("y", -50)
+        .attr("text-anchor", "middle")
+        .text("Número de publicações");
+
+      const line = d3.line()
+        .x(d => x(d.year))
+        .y(d => y(d.count))
+        .curve(d3.curveMonotoneX);
+
+      g.append("path")
+        .datum(data)
+        .attr("class", "line")
+        .attr("d", line);
+
+      g.selectAll(".dot")
+        .data(data)
+        .join("circle")
+        .attr("class", "dot")
+        .attr("cx", d => x(d.year))
+        .attr("cy", d => y(d.count))
+        .attr("r", 4.5)
+        .on("mouseover", function(event, d) {
+          tooltip
+            .style("opacity", 1)
+            .html(`
+              <strong>${d.year}</strong><br>
+              ${d.count} publicações
+            `);
+
+          d3.select(this)
+            .attr("r", 7);
+        })
+        .on("mousemove", function(event) {
+          tooltip
+            .style("left", `${event.pageX + 12}px`)
+            .style("top", `${event.pageY - 28}px`);
+        })
+        .on("mouseout", function() {
+          tooltip.style("opacity", 0);
+
+          d3.select(this)
+            .attr("r", 4.5);
+        });
+
+      const latest = data[data.length - 1];
+
+      g.append("text")
+        .attr("x", x(latest.year))
+        .attr("y", y(latest.count) - 12)
+        .attr("text-anchor", "end")
+        .attr("font-size", 13)
+        .attr("fill", "#333")
+        .text(`${latest.year}: ${latest.count}`);
+    }).catch(error => {
+      console.error("Erro ao carregar os dados:", error);
+
+      d3.select("#chart")
+        .append("p")
+        .style("color", "crimson")
+        .text("Não foi possível carregar o ficheiro uncertainty_visualization_share_by_year.json.");
+    });
+  </script>
+</body>
+</html>
